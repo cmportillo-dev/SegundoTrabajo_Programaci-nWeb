@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda de Eventos Inteligente</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <!-- Notificaciones Inyectadas JS -->
+    <div id="notificaciones-container"></div>
+
+    <!-- HEADER GENERAL -->
+    <header class="header no-print">
+        <div class="header-inner">
+            <h1>📅 Agenda de Eventos</h1>
+            <div id="reloj-hoy" class="reloj-hoy">Hoy: ...</div>
+        </div>
+    </header>
+
+    <div class="contenido no-print">
+        <!-- PANEL IZQUIERDO (Formulario + Filtros) -->
+        <aside id="panel-form" class="panel-left">
+            <!-- SECCION FORMULARIO -->
+            <section class="seccion-bloque form-eventos-container">
+                <h2 id="form-titulo">Nuevo Evento</h2>
+
+                <form id="form-evento" novalidate onsubmit="event.preventDefault(); crearOGuardarEvento();">
+                    <!-- Campo Oculto para ID (sirve en modo edicion) -->
+                    <input type="hidden" id="ev-id">
+
+                    <div class="form-group">
+                        <label for="ev-titulo">Título del evento *</label>
+                        <input type="text" id="ev-titulo" placeholder="Ej. Reunión de equipo">
+                        <span class="error-msg" id="error-titulo">El título es obligatorio (mínimo 3 caracteres).</span>
+                    </div>
+
+                    <div class="form-group row-group">
+                        <div class="col-half">
+                            <label for="ev-fecha">Fecha *</label>
+                            <input type="date" id="ev-fecha">
+                            <span class="error-msg" id="error-fecha">La fecha no puede ser en el pasado.</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group row-group">
+                        <div class="col-half">
+                            <label for="ev-horaini">Hora inicio *</label>
+                            <input type="time" id="ev-horaini">
+                            <span class="error-msg" id="error-horaini">Obligatorio.</span>
+                        </div>
+                        <div class="col-half">
+                            <label for="ev-horafin">Hora fin (Opcional)</label>
+                            <input type="time" id="ev-horafin">
+                            <span class="error-msg" id="error-horafin">Debe ser posterior al inicio.</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ev-categoria">Categoría *</label>
+                        <select id="ev-categoria">
+                            <option value="">Seleccionar categoría...</option>
+                            <option value="personal">Personal</option>
+                            <option value="trabajo">Trabajo</option>
+                            <option value="salud">Salud</option>
+                            <option value="educacion">Educación</option>
+                            <option value="social">Social</option>
+                            <option value="otro">Otro</option>
+                        </select>
+                        <span class="error-msg" id="error-categoria">Selecciona una categoría.</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Prioridad *</label>
+                        <div class="radio-group" id="ev-prioridad-group">
+                            <label><input type="radio" name="ev-prioridad" value="alta"> Alta</label>
+                            <label><input type="radio" name="ev-prioridad" value="media"> Media</label>
+                            <label><input type="radio" name="ev-prioridad" value="baja"> Baja</label>
+                        </div>
+                        <span class="error-msg" id="error-prioridad">Selecciona una prioridad.</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ev-descripcion">Descripción (Opcional)</label>
+                        <textarea id="ev-descripcion" rows="2" placeholder="Detalles extra del evento..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ev-recordatorio">Recordatorio (Opcional)</label>
+                        <select id="ev-recordatorio">
+                            <option value="">Sin recordatorio</option>
+                            <option value="15">15 minutos antes</option>
+                            <option value="30">30 minutos antes</option>
+                            <option value="60">1 hora antes</option>
+                            <option value="1440">1 día antes</option>
+                        </select>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secundario hide-edit" id="btn-cancelar"
+                            onclick="cancelarEdicion()">Cancelar</button>
+                        <button type="submit" class="btn btn-primario" id="btn-guardar">Guardar evento</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- SECCION FILTROS -->
+            <section class="seccion-bloque filtros-container">
+                <h2>Filtrar eventos</h2>
+
+                <div class="form-group row-group">
+                    <div class="col-half">
+                        <label for="flt-desde">Desde:</label>
+                        <input type="date" id="flt-desde">
+                    </div>
+                    <div class="col-half">
+                        <label for="flt-hasta">Hasta:</label>
+                        <input type="date" id="flt-hasta">
+                    </div>
+                </div>
+                <span class="error-msg" id="error-filtro-rango" style="margin-top: -10px; margin-bottom: 10px;">Hasta
+                    debe ser >= Desde.</span>
+
+                <div class="accesos-rapidos">
+                    <button class="btn-sm" onclick="filtrarRangoRapido('hoy')">Hoy</button>
+                    <button class="btn-sm" onclick="filtrarRangoRapido('semana')">Esta semana</button>
+                    <button class="btn-sm" onclick="filtrarRangoRapido('mes')">Este mes</button>
+                </div>
+
+                <div class="form-group">
+                    <label for="flt-categoria">Categoría:</label>
+                    <select id="flt-categoria">
+                        <option value="todas">Todas las categorías</option>
+                        <option value="personal">Personal</option>
+                        <option value="trabajo">Trabajo</option>
+                        <option value="salud">Salud</option>
+                        <option value="educacion">Educación</option>
+                        <option value="social">Social</option>
+                        <option value="otro">Otro</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="flt-prioridad">Prioridad:</label>
+                    <select id="flt-prioridad">
+                        <option value="todas">Todas las prioridades</option>
+                        <option value="alta">Alta</option>
+                        <option value="media">Media</option>
+                        <option value="baja">Baja</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="flt-texto">Buscar por texto:</label>
+                    <!-- Evento oninput via script logic -> event listener -->
+                    <input type="text" id="flt-texto" placeholder="Título o descripción...">
+                </div>
+
+                <div class="filtros-actions">
+                    <button class="btn btn-secundario" onclick="limpiarFiltros()">Limpiar filtros</button>
+                    <button class="btn btn-primario" onclick="aplicarFiltrosGlobal()">Aplicar filtros</button>
+                </div>
+            </section>
+        </aside>
+
+        <!-- PANEL DERECHO (Render de lista y agenda) -->
+        <main id="panel-eventos" class="panel-right">
+            <!-- Toolbar -->
+            <div class="toolbar">
+                <div class="tb-left">
+                    <span id="contador-eventos" class="contador-ev">0 eventos encontrados</span>
+                </div>
+                <div class="tb-right">
+                    <div class="toggle-vistas">
+                        <button class="btn-view active" id="btn-ver-lista"
+                            onclick="cambiarVista('lista')">Lista</button>
+                        <button class="btn-view" id="btn-ver-agenda" onclick="cambiarVista('agenda')">Agenda por
+                            día</button>
+                    </div>
+                    <button class="btn btn-print-pdf" onclick="exportarPDF()">🖨 Exportar PDF</button>
+                    <button class="btn btn-primario" onclick="forzarNuevo()">+ Nuevo evento</button>
+                </div>
+            </div>
+
+            <!-- Contenedor Dynamic de Listas -->
+            <div id="lista-eventos" class="area-render vista-lista">
+                <!-- Se llena via JS -->
+            </div>
+        </main>
+    </div>
+
+    <!-- CAPA INVISIBLE PARA IMPRESION -->
+    <div id="agenda-pdf" class="solo-print">
+        <div class="pdf-header">
+            <h2>AGENDA DE EVENTOS</h2>
+            <p>Generada el: <span id="pdf-hoy">...</span></p>
+            <p>Rango: <span id="pdf-rango">Todos</span></p>
+            <p>Total de eventos: <span id="pdf-total">0</span></p>
+        </div>
+        <div id="pdf-body">
+            <!-- Llenado via JS mediante agrupacion -->
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="js/app.js"></script>
+</body>
+
+</html>

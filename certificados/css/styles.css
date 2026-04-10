@@ -1,0 +1,386 @@
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Georgia:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --gold-primary: #C9A84C;
+    --gold-dark: #8B7536;
+    --text-cert: #2c1810;
+    --text-form: #555;
+    --bg-cert: #FFFDF5;
+    --bg-form: #f8f9fa;
+    --border-form: #dee2e6;
+    --accent-blue: #1a3a6b;
+    --error-red: #c0392b;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-form);
+    background-color: var(--bg-form);
+    min-height: 100vh;
+}
+
+/* LAYOUT */
+.layout-container {
+    display: flex;
+    gap: 2rem;
+    min-height: 100vh;
+    padding: 2rem;
+}
+
+/* PANEL FORMULARIO (35%) */
+.panel-form {
+    flex: 0 0 35%;
+    background: var(--bg-form);
+    border-right: 1px solid var(--border-form);
+    padding: 2rem;
+    overflow-y: auto;
+    max-height: calc(100vh - 4rem);
+}
+
+.panel-form h2 {
+    font-size: 1.25rem;
+    color: var(--accent-blue);
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid var(--gold-primary);
+    padding-bottom: 0.5rem;
+    display: inline-block;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+    position: relative;
+}
+
+label {
+    display: block;
+    font-size: 12px;
+    font-weight: bold;
+    color: #555;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+input, select {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 14px;
+    margin-bottom: 4px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    font-family: 'Inter', sans-serif;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--gold-dark);
+    box-shadow: 0 0 0 3px rgba(139,117,54,0.15);
+}
+
+.error-msg {
+    font-size: 12px;
+    color: var(--error-red);
+    margin-top: 2px;
+    margin-bottom: 8px;
+    display: none;
+}
+
+.form-actions {
+    margin-top: 2rem;
+}
+
+.btn-imprimir {
+    width: 100%;
+    padding: 10px;
+    background: var(--accent-blue);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-imprimir:hover {
+    background: #2980b9;
+}
+
+.btn-limpiar {
+    width: 100%;
+    padding: 8px;
+    background: transparent;
+    color: #777;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    margin-bottom: 8px;
+    transition: background 0.2s;
+}
+
+.btn-limpiar:hover {
+    background: #e9ecef;
+}
+
+/* PANEL VISTA PREVIA (65%) */
+.panel-preview {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #eaeaea;
+    background-image: linear-gradient(#d5d5d5 1px, transparent 1px),
+                      linear-gradient(90deg, #d5d5d5 1px, transparent 1px);
+    background-size: 20px 20px;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    padding: 2rem;
+}
+
+#certificado-wrapper {
+    /* Contenedor relativo para escalar */
+    transform-origin: center center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* CERTIFICADO ESTILOS */
+#certificado {
+    width: 842px;
+    height: 595px;
+    background: var(--bg-cert);
+    border: 8px solid var(--gold-dark);
+    outline: 3px solid var(--gold-primary);
+    outline-offset: -16px;
+    padding: 40px 60px;
+    position: relative;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+/* Ornamentos Esquinas CSS Puro */
+#certificado::before,
+#certificado::after {
+    content: "✦";
+    position: absolute;
+    font-size: 24px;
+    color: var(--gold-primary);
+}
+
+#certificado::before { top: 16px; left: 20px; }
+#certificado::after  { bottom: 16px; right: 20px; }
+
+/* Sub ornamentos para completar las 4 esquinas */
+.cert-top::before,
+.cert-top::after {
+    content: "✦";
+    position: absolute;
+    font-size: 24px;
+    color: var(--gold-primary);
+}
+.cert-top::before { top: 16px; right: 20px; }
+.cert-top::after  { bottom: 16px; left: 20px; }
+
+
+/* Encabezado Cert */
+.cert-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+#cert-sello-container {
+    width: 80px;
+    height: 80px;
+}
+
+.cert-inst-header {
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--gold-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    max-width: 40%;
+    text-align: right;
+}
+
+/* Cuerpo Central */
+.cert-body {
+    text-align: center;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.cert-titulo-principal {
+    font-size: 36px;
+    letter-spacing: 0.3em;
+    color: #5a3e1b;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.cert-intro {
+    font-size: 14px;
+    color: #555;
+    font-style: italic;
+    margin-bottom: 10px;
+}
+
+.cert-tipo {
+    font-size: 22px;
+    letter-spacing: 0.2em;
+    color: var(--gold-dark);
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.cert-a {
+    font-size: 14px;
+    color: #555;
+    font-style: italic;
+    margin-bottom: 20px;
+}
+
+.cert-nombre {
+    font-size: 32px;
+    font-style: italic;
+    color: var(--text-cert);
+    border-bottom: 2px solid var(--gold-primary);
+    padding-bottom: 4px;
+    margin-bottom: 25px;
+    min-width: 60%;
+    display: inline-block;
+    transition: color 0.3s;
+}
+
+.cert-placeholder {
+    color: #aaa !important;
+}
+
+.cert-texto-curso {
+    margin-bottom: 10px;
+}
+
+.cert-curso {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--accent-blue);
+    display: block;
+    margin-top: 5px;
+}
+
+.cert-horas-container {
+    margin-bottom: 20px;
+}
+
+.cert-fecha-emision {
+    font-size: 13px;
+    color: #777;
+    margin-top: 15px;
+}
+
+/* Firmas y Pie */
+.cert-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.cert-firmas {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.firma-block {
+    width: 35%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.linea-firma {
+    width: 100%;
+    border-top: 1px solid #999;
+    margin-bottom: 6px;
+}
+
+.cert-firma {
+    font-size: 13px;
+    text-align: center;
+    color: #333;
+}
+
+.cert-numero {
+    font-size: 10px;
+    color: #aaa;
+    letter-spacing: 0.1em;
+    font-family: 'Inter', sans-serif;
+}
+
+
+/* EXPORTACIÓN A PDF (@media print) */
+@media print {
+    body * { 
+        visibility: hidden; 
+    }
+
+    #certificado,
+    #certificado * { 
+        visibility: visible; 
+    }
+
+    #certificado {
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%;
+        transform: none !important;
+        border: 8px solid #8B7536 !important;
+        outline: 3px solid #C9A84C !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        box-shadow: none; /* remove shadow for print */
+    }
+
+    /* Important: keep decorative elements visible exactly as drawn */
+    #certificado::before,
+    #certificado::after,
+    .cert-top::before,
+    .cert-top::after {
+        visibility: visible !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    /* Hide form and wrappers */
+    .panel-form,
+    .no-print { 
+        display: none !important; 
+    }
+
+    @page {
+        size: A4 landscape;
+        margin: 1cm;
+    }
+}

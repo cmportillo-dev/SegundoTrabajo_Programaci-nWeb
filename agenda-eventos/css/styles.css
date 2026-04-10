@@ -1,0 +1,605 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --primario:    #1a3a6b;
+    --acento:      #2980b9;
+    --fondo:       #f0f4f8;
+    --blanco:      #ffffff;
+    --borde:       #d1d9e0;
+    --texto:       #2c3e50;
+    --texto-suave: #6c757d;
+    
+    /* Prioridades */
+    --alta:        #e74c3c;
+    --media:       #e67e22;
+    --baja:        #27ae60;
+
+    /* Categorías */
+    --cat-personal:   #8e44ad;
+    --cat-trabajo:    #2980b9;
+    --cat-salud:      #27ae60;
+    --cat-educacion:  #f39c12;
+    --cat-social:     #e74c3c;
+    --cat-otro:       #7f8c8d;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--fondo);
+    color: var(--texto);
+    min-height: 100vh;
+}
+
+/* HEADER */
+.header {
+    background-color: var(--primario);
+    color: var(--blanco);
+    padding: 16px 24px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.header-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header h1 {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.reloj-hoy {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* LAYOUT GRAL */
+.contenido {
+    display: flex;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    align-items: flex-start;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* PANEL IZQUIERDO */
+.panel-left {
+    width: 380px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.seccion-bloque {
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+}
+
+.seccion-bloque h2 {
+    font-size: 16px;
+    color: var(--primario);
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--fondo);
+    padding-bottom: 8px;
+}
+
+/* FORMULARIOS COMUNES */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.row-group {
+    display: flex;
+    gap: 15px;
+}
+.col-half {
+    flex: 1;
+}
+
+label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--texto-suave);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+input[type="text"],
+input[type="date"],
+input[type="time"],
+select,
+textarea {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+    font-size: 14px;
+    color: var(--texto);
+    transition: all 0.2s;
+    outline: none;
+    background-color: var(--blanco);
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--acento);
+    box-shadow: 0 0 0 3px rgba(41, 128, 185, 0.1);
+}
+
+input.campo-error, select.campo-error {
+    border-color: var(--alta);
+    background-color: #fdf2f2;
+}
+input.campo-error:focus {
+    box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+}
+
+.error-msg {
+    display: none;
+    color: var(--alta);
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+/* Radio buttons group */
+.radio-group {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.radio-group label {
+    text-transform: none;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    margin-bottom: 0;
+    color: var(--texto);
+}
+
+.radio-group input[type="radio"] {
+    cursor: pointer;
+}
+
+/* BOTONES */
+.btn {
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-primario {
+    background-color: var(--acento);
+    color: var(--blanco);
+}
+.btn-primario:hover {
+    background-color: #1f6392;
+}
+
+.btn-secundario {
+    background-color: transparent;
+    color: var(--texto);
+    border: 1px solid var(--borde);
+}
+.btn-secundario:hover {
+    background-color: var(--fondo);
+}
+
+.btn-sm {
+    padding: 6px 12px;
+    font-size: 12px;
+    border-radius: 4px;
+    background: transparent;
+    border: 1px solid var(--borde);
+    cursor: pointer;
+    color: var(--texto-suave);
+    transition: 0.2s;
+}
+.btn-sm:hover {
+    background: var(--borde);
+    color: var(--texto);
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+}
+.form-actions .btn {
+    flex: 1;
+}
+
+.filtros-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+.filtros-actions .btn {
+    flex: 1;
+}
+
+.accesos-rapidos {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    margin-top: -5px;
+}
+
+.hide-edit {
+    display: none;
+}
+
+
+/* PANEL DERECHO */
+.panel-right {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--blanco);
+    padding: 12px 20px;
+    border-radius: 8px;
+    border: 1px solid var(--borde);
+    margin-bottom: 20px;
+}
+
+.contador-ev {
+    font-weight: 600;
+    color: var(--texto-suave);
+    font-size: 14px;
+}
+
+.tb-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.toggle-vistas {
+    display: flex;
+    background: var(--fondo);
+    border-radius: 6px;
+    padding: 4px;
+    border: 1px solid var(--borde);
+}
+
+.btn-view {
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    border: none;
+    background: transparent;
+    color: var(--texto-suave);
+    cursor: pointer;
+    border-radius: 4px;
+    transition: 0.2s;
+}
+.btn-view.active {
+    background: var(--blanco);
+    color: var(--primario);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.btn-print-pdf {
+    background: #fff;
+    color: var(--texto);
+    border: 1px solid var(--borde);
+}
+.btn-print-pdf:hover { background: var(--fondo); }
+
+
+/* AREA DE RENDER (LISTA / AGENDA) */
+.area-render {
+    flex: 1;
+    overflow-y: auto;
+    /* Evitar problemas de scroll, padding bottom */
+    padding-bottom: 40px;
+}
+
+/* VISTA LISTA: TARJETAS */
+.tarjeta-evento {
+    background: var(--blanco);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 12px;
+    border: 1px solid var(--borde);
+    border-left: 5px solid #ccc; /* fallback */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    transition: background 0.2s, transform 0.2s;
+    position: relative;
+}
+.tarjeta-evento:hover {
+    background-color: #fcfcfc;
+}
+
+.tarjeta-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--fondo);
+    padding-bottom: 8px;
+}
+
+.th-left { display: flex; align-items: center; gap: 10px; }
+.th-right { font-size: 12px; color: var(--texto-suave); font-weight: 600; display:flex; align-items: center; gap:8px;}
+
+/* BADGES MÚLTIPLES */
+.badge {
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: white;
+}
+
+/* Prioridad badges */
+.badge-alta { background: var(--alta); }
+.badge-media { background: var(--media); }
+.badge-baja { background: var(--baja); }
+
+.badge-hoy {
+    background: #3498db;
+    color: white;
+}
+.badge-pasado {
+    background: #95a5a6;
+    color: white;
+}
+
+.card-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--texto);
+    margin-bottom: 6px;
+}
+
+.card-horario {
+    font-size: 13px;
+    color: var(--primario);
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.card-desc {
+    font-size: 14px;
+    color: var(--texto-suave);
+    line-height: 1.4;
+    margin-bottom: 16px;
+}
+
+.card-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.btn-edit { color: var(--acento); border-color: var(--acento); }
+.btn-edit:hover { background: var(--acento); color: white;}
+
+.btn-del { color: var(--alta); border-color: var(--alta); }
+.btn-del:hover { background: var(--alta); color: white;}
+
+/* BINDINGS PARA EL BORDE IZQUIERDO Y BADGE DE CATEGORIA */
+.cat-personal { border-left-color: var(--cat-personal); }
+.cat-trabajo { border-left-color: var(--cat-trabajo); }
+.cat-salud { border-left-color: var(--cat-salud); }
+.cat-educacion { border-left-color: var(--cat-educacion); }
+.cat-social { border-left-color: var(--cat-social); }
+.cat-otro { border-left-color: var(--cat-otro); }
+
+.badge-cat-personal { background: var(--cat-personal); }
+.badge-cat-trabajo { background: var(--cat-trabajo); }
+.badge-cat-salud { background: var(--cat-salud); }
+.badge-cat-educacion { background: var(--cat-educacion); }
+.badge-cat-social { background: var(--cat-social); }
+.badge-cat-otro { background: var(--cat-otro); }
+
+/* ESTADO: HOY y PASADO */
+.evento-hoy {
+    border-left-color: var(--acento) !important; /* overrides cat */
+    background-color: #EBF5FB !important;
+}
+
+.evento-pasado {
+    opacity: 0.65;
+    border-left-color: var(--borde) !important;
+}
+.evento-pasado:hover {
+    opacity: 0.8;
+}
+
+/* VISTA AGENDA POR DIA */
+.dia-grupo {
+    margin-bottom: 24px;
+}
+.dia-header {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--primario);
+    border-bottom: 2px solid var(--borde);
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+}
+
+/* En vista agenda, los eventos son filas compactas */
+.fila-agenda {
+    display: flex;
+    align-items: center;
+    background: var(--blanco);
+    border-left: 4px solid #ccc;
+    padding: 10px 16px;
+    margin-bottom: 8px;
+    border-radius: 4px;
+    gap: 15px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+}
+
+.fila-hora {
+    font-size: 13px;
+    font-weight: 600;
+    min-width: 100px;
+    color: var(--texto-suave);
+}
+.fila-titulo {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 500;
+}
+.fila-badges {
+    display: flex;
+    gap: 8px;
+}
+
+/* EMPTY STATE */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--texto-suave);
+}
+.empty-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+}
+
+
+/* NOTIFICACIONES TOAST */
+#notificaciones-container {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.notificacion {
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    animation: fadeInOut 3s forwards;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.notificacion-exito {
+    background: #d5f5e3;
+    color: #1e8449;
+    border: 1px solid #a9dfbf;
+}
+.notificacion-error {
+    background: #fadbd8;
+    color: #922b21;
+    border: 1px solid #f1948a;
+}
+
+@keyframes fadeInOut {
+    0%   { opacity: 0; transform: translateY(-10px); }
+    15%  { opacity: 1; transform: translateY(0); }
+    80%  { opacity: 1; margin-top: 0; height: auto;}
+    100% { opacity: 0; margin-top: -50px; display:none; }
+}
+
+/* -------------------------------------
+   IMPRESIÓN (PDF)
+------------------------------------- */
+
+.solo-print {
+    display: none;
+}
+
+@media print {
+    body { background: white; color: black; }
+    body * { visibility: hidden; }
+
+    #agenda-pdf, #agenda-pdf * { visibility: visible; }
+
+    #agenda-pdf {
+        display: block !important;
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%;
+        font-family: Arial, sans-serif;
+        font-size: 13px;
+    }
+
+    .no-print { display: none !important; }
+
+    .pdf-header {
+        margin-bottom: 30px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid var(--primario);
+    }
+    
+    .pdf-header h2 {
+        font-size: 18px;
+        margin-bottom: 8px;
+    }
+
+    .grupo-fecha {
+        border-bottom: 2px solid var(--primario);
+        margin-bottom: 1rem;
+        padding-bottom: 0.5rem;
+        font-size: 14px;
+        font-weight: bold;
+        text-transform: uppercase;
+        color: var(--primario);
+    }
+
+    .evento-pdf {
+        margin: 0.5rem 0 1rem 1rem;
+        padding: 6px 10px;
+        border-left: 3px solid #ccc;
+    }
+
+    .epdf-horario { font-weight: bold; margin-bottom: 4px; }
+    .epdf-meta { font-size: 11px; color: #555; margin-bottom: 4px; font-style: italic;}
+    .epdf-desc { font-size: 12px; }
+
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+
+    @page {
+        size: A4 portrait;
+        margin: 2cm;
+    }
+}

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Facturación</title>
+    <!-- SEO Best Practices implemented -->
+    <meta name="description" content="Sistema web profesional de facturación y emisión de recibos.">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <div id="app-container">
+        <!-- Controles globales (no se imprimen) -->
+        <div class="top-controls no-print">
+            <button type="button" class="btn btn-secondary" onclick="limpiarTodo()" id="btnLimpiar">
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                    <path
+                        d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z" />
+                    <path fill-rule="evenodd"
+                        d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z" />
+                </svg>
+                Limpiar todo
+            </button>
+            <button type="button" class="btn btn-primary" onclick="imprimirFactura()" id="btnImprimir">
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                    <path
+                        d="M5 1a2 2 0 0 0-2 2v1h10V3a2 2 0 0 0-2-2H5zm6 8H5a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1z" />
+                    <path
+                        d="M0 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-1v-2a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2H2a2 2 0 0 1-2-2V7zm2.5 1a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1z" />
+                </svg>
+                Imprimir / PDF
+            </button>
+        </div>
+
+        <section id="factura" class="factura-container">
+            <!-- ENCABEZADO -->
+            <header class="factura-header">
+                <div class="company-details">
+                    <div class="logo">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                        </svg>
+                        <span>EMPRESA S.A.</span>
+                    </div>
+                    <p>Dirección: Av. Principal 123, Ciudad</p>
+                    <p>Teléfono: +123 456 7890</p>
+                </div>
+                <div class="invoice-details">
+                    <h1>FACTURA</h1>
+                    <p>RUC: <span id="empresaRuc">80012345-6</span></p>
+                    <p class="invoice-number">N° <span id="numeroFactura"></span></p>
+                </div>
+            </header>
+
+            <!-- DATOS DEL CLIENTE -->
+            <div class="customer-data">
+                <form id="customer-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="clienteNombre">Nombre del Cliente / Razón Social *</label>
+                            <input type="text" id="clienteNombre" required placeholder="Ej. Juan Pérez">
+                            <span class="error-msg" id="errorNombre">Campo obligatorio</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="clienteRuc">RUC o C.I. *</label>
+                            <input type="text" id="clienteRuc" required minlength="6" placeholder="Ej. 1234567-8">
+                            <span class="error-msg" id="errorRuc">Ingresar mínimo 6 caracteres</span>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="clienteFecha">Fecha de Emisión *</label>
+                            <input type="date" id="clienteFecha" required>
+                            <span class="error-msg" id="errorFecha">Campo obligatorio</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="clienteCondicion">Condición de Pago</label>
+                            <select id="clienteCondicion">
+                                <option value="contado">Contado</option>
+                                <option value="credito">Crédito</option>
+                            </select>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- TABLA DE PRODUCTOS -->
+            <div class="products-section">
+                <table id="productsTable">
+                    <thead>
+                        <tr>
+                            <th style="width: 5%">N°</th>
+                            <th style="width: 40%">Descripción</th>
+                            <th style="width: 15%">Cantidad</th>
+                            <th style="width: 15%">Precio Unitario</th>
+                            <th style="width: 15%">Subtotal</th>
+                            <th style="width: 10%" class="col-action no-print">Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsBody">
+                        <!-- Filas dinámicas añadidas por JS -->
+                    </tbody>
+                </table>
+                <div id="errorProductos" class="error-msg global-error">Por favor, agregue al menos un producto con
+                    descripción, cantidad y precio mayor a 0.</div>
+
+                <button type="button" class="btn btn-outline no-print btn-add-row" onclick="agregarFila()"
+                    id="btnAgregarFila">
+                    ＋ Agregar producto
+                </button>
+            </div>
+
+            <!-- PANEL DE TOTALES -->
+            <div class="totals-panel">
+                <div class="currency-selector no-print">
+                    <label for="monedaSelect">Moneda:</label>
+                    <select id="monedaSelect" onchange="actualizarMoneda()">
+                        <option value="Gs. ">Gs.</option>
+                        <option value="$ ">USD</option>
+                        <option value="€ ">EUR</option>
+                    </select>
+                </div>
+                <div class="totals-box">
+                    <div class="total-row">
+                        <span>Subtotal:</span>
+                        <span id="txtSubtotal">Gs. 0.00</span>
+                    </div>
+                    <div class="total-row">
+                        <span>IVA (10%):</span>
+                        <span id="txtIva">Gs. 0.00</span>
+                    </div>
+                    <div class="total-row final-total">
+                        <span>TOTAL:</span>
+                        <span id="txtTotal">Gs. 0.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FOOTER FACTURA -->
+            <footer class="factura-footer">
+                <p>Gracias por su preferencia.</p>
+            </footer>
+        </section>
+    </div>
+
+    <!-- Script principal -->
+    <script src="js/app.js"></script>
+</body>
+
+</html>

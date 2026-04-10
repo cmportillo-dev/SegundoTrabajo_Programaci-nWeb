@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Rendimiento Escolar</title>
+    <!-- SEO Best Practices -->
+    <meta name="description" content="Dashboard de Rendimiento Escolar interactivo y listo para impresión.">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <div id="dashboard" class="dashboard-container">
+
+        <!-- ENCABEZADO -->
+        <header class="dashboard-header">
+            <div class="header-titles">
+                <h1>INSTITUCIÓN EDUCATIVA NACIONAL</h1>
+                <h2>Dashboard de Rendimiento Escolar</h2>
+            </div>
+            <div class="header-meta">
+                <p><strong>Materia:</strong> Matemáticas</p>
+                <p><strong>Curso:</strong> 3°A</p>
+                <p><strong>Año Lectivo:</strong> 2026</p>
+                <p><strong>Generado el:</strong> <span id="fecha-generacion"></span></p>
+            </div>
+        </header>
+
+        <!-- TARJETAS DE ESTADÍSTICAS (KPI) -->
+        <section class="kpi-section">
+            <div class="kpi-card kpi-promedio">
+                <div class="kpi-icon">★</div>
+                <div class="kpi-info">
+                    <span class="kpi-label">Promedio</span>
+                    <span class="kpi-value" id="kpi-promedio-val">-</span>
+                </div>
+            </div>
+            <div class="kpi-card kpi-mejor">
+                <div class="kpi-icon">▲</div>
+                <div class="kpi-info">
+                    <span class="kpi-label">Mejor nota</span>
+                    <span class="kpi-value" id="kpi-mejor-nombre">-</span>
+                    <span class="kpi-subtext" id="kpi-mejor-nota"></span>
+                </div>
+            </div>
+            <div class="kpi-card kpi-aprobados">
+                <div class="kpi-icon">✓</div>
+                <div class="kpi-info">
+                    <span class="kpi-label">Aprobados</span>
+                    <span class="kpi-value" id="kpi-aprobados-val">-</span>
+                </div>
+            </div>
+            <div class="kpi-card kpi-reprobados">
+                <div class="kpi-icon">✗</div>
+                <div class="kpi-info">
+                    <span class="kpi-label">Reprobados</span>
+                    <span class="kpi-value" id="kpi-reprobados-val">-</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTROLES INTERACTIVOS -->
+        <section class="controls-section no-print">
+            <div class="controls-group">
+                <div class="control-item">
+                    <label for="ordenSelect">Ordenar por:</label>
+                    <select id="ordenSelect">
+                        <option value="desc">Mayor nota primero</option>
+                        <option value="asc">Menor nota primero</option>
+                        <option value="alfabetico">Orden alfabético</option>
+                    </select>
+                </div>
+                <div class="control-item">
+                    <label for="filtroEstado">Mostrar:</label>
+                    <select id="filtroEstado">
+                        <option value="todos">Todos</option>
+                        <option value="aprobados">Solo aprobados</option>
+                        <option value="reprobados">Solo reprobados</option>
+                    </select>
+                </div>
+                <div class="control-item buscador-item">
+                    <label for="buscadorNombre">Buscar alumno:</label>
+                    <input type="text" id="buscadorNombre" placeholder="Escriba un nombre...">
+                </div>
+            </div>
+            <button class="btn btn-print" onclick="imprimirDashboard()">
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                    <path
+                        d="M5 1a2 2 0 0 0-2 2v1h10V3a2 2 0 0 0-2-2H5zm6 8H5a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1z" />
+                    <path
+                        d="M0 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-1v-2a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2H2a2 2 0 0 1-2-2V7zm2.5 1a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1z" />
+                </svg>
+                Imprimir / Exportar PDF
+            </button>
+        </section>
+
+        <!-- GRÁFICOS Y DISTRIBUCIÓN -->
+        <div class="charts-grid">
+            <section class="chart-section chart-vertical-container">
+                <h3>Rendimiento General (Notas)</h3>
+                <div id="grafico-barras" class="grafico-container">
+                    <!-- Barras generadas por JS -->
+                </div>
+            </section>
+
+            <section class="chart-section chart-horizontal-container">
+                <h3>Distribución de Calificaciones</h3>
+                <div id="grafico-distribucion" class="distribucion-container">
+                    <!-- Distribución generada por JS -->
+                </div>
+            </section>
+        </div>
+
+        <!-- TABLA DE ALUMNOS -->
+        <section class="table-section">
+            <h3>Listado Detallado</h3>
+            <table id="alumnos-table">
+                <thead>
+                    <tr>
+                        <th width="5%">N°</th>
+                        <th width="35%">Nombre</th>
+                        <th width="15%">Nota</th>
+                        <th width="20%">Estado</th>
+                        <th width="25%">Nivel Relativo</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-body">
+                    <!-- Filas dinámicas -->
+                </tbody>
+            </table>
+            <div id="empty-state" class="empty-state" style="display: none;">
+                No se encontraron alumnos con los filtros actuales.
+            </div>
+        </section>
+
+        <footer class="dashboard-footer">
+            <p>Sistema Generado por Carlos</p>
+        </footer>
+
+    </div>
+
+    <!-- Tooltip Element -->
+    <div id="tooltip" class="tooltip no-print"></div>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>

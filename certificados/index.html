@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Certificados</title>
+    <!-- SEO Best Practices -->
+    <meta name="description" content="Generador de Certificados personalizados con vista previa e impresión a PDF.">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <div class="layout-container">
+
+        <!-- PANEL IZQUIERDO (Formulario) -->
+        <aside class="panel-form no-print">
+            <h2>Datos del certificado</h2>
+
+            <form id="cert-form">
+                <div class="form-group">
+                    <label for="inp-nombre">Nombre del participante *</label>
+                    <input type="text" id="inp-nombre" placeholder="Ej. Juan Pérez" required>
+                    <span class="error-msg" id="error-nombre">Este campo es obligatorio</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="inp-curso">Curso o logro *</label>
+                    <input type="text" id="inp-curso" placeholder="Ej. Curso de Desarrollo Web" required>
+                    <span class="error-msg" id="error-curso">Este campo es obligatorio</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="inp-tipo">Tipo de reconocimiento *</label>
+                    <select id="inp-tipo">
+                        <option value="participacion">Participación</option>
+                        <option value="aprobacion">Aprobación</option>
+                        <option value="honor">Honor al mérito</option>
+                        <option value="instructor">Instructor</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="inp-horas">Número de horas (Opcional)</label>
+                    <input type="number" id="inp-horas" min="1" placeholder="Ej. 40">
+                </div>
+
+                <div class="form-group">
+                    <label for="inp-fecha">Fecha de emisión *</label>
+                    <input type="date" id="inp-fecha" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="inp-instructor">Instructor / Firmante *</label>
+                    <input type="text" id="inp-instructor" placeholder="Ej. Ing. Carlos" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="inp-institucion">Institución emisora *</label>
+                    <input type="text" id="inp-institucion" placeholder="Ej. Universidad Tecnológica" required>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-limpiar" onclick="limpiarFormulario()">Limpiar formulario</button>
+                    <button type="button" class="btn-imprimir" onclick="imprimirCertificado()">Imprimir / PDF</button>
+                </div>
+            </form>
+        </aside>
+
+        <!-- PANEL DERECHO (Vista previa) -->
+        <main class="panel-preview">
+            <div id="certificado-wrapper">
+                <div id="certificado">
+                    <!-- ENCABEZADO -->
+                    <div class="cert-top">
+                        <div id="cert-sello-container">
+                            <!-- El sello SVG se inyecta aquí desde JS -->
+                        </div>
+                        <div class="cert-inst-header cert-institucion" id="cert-institucion-top">Nombre de la
+                            Institución</div>
+                    </div>
+
+                    <!-- CUERPO CENTRAL -->
+                    <div class="cert-body">
+                        <div class="cert-titulo-principal">C E R T I F I C A D O</div>
+
+                        <div class="cert-intro" id="cert-intro-texto">
+                            Se otorga el presente certificado de participación a:
+                        </div>
+
+                        <div class="cert-tipo" id="cert-titulo-tipo">PARTICIPACIÓN</div>
+
+                        <div class="cert-a" id="cert-conector-a">a:</div>
+
+                        <div class="cert-nombre" id="cert-nombre">Nombre del Participante</div>
+
+                        <div class="cert-texto-curso">
+                            <span class="cert-intro" id="cert-actividad-intro">Por haber completado satisfactoriamente
+                                el curso</span><br>
+                            <span class="cert-curso" id="cert-curso">Nombre del Curso</span>
+                        </div>
+
+                        <div class="cert-horas-container cert-intro" id="cert-horas-container">
+                            con una duración de <span id="cert-horas">X</span> horas
+                        </div>
+
+                        <div class="cert-fecha-emision cert-fecha">
+                            Emitido el <span id="cert-fecha">...</span>
+                        </div>
+                    </div>
+
+                    <!-- FIRMAS Y PIE -->
+                    <div class="cert-bottom">
+                        <div class="cert-firmas">
+                            <div class="firma-block">
+                                <div class="linea-firma"></div>
+                                <div class="cert-firma" id="cert-instructor">Nombre instructor</div>
+                            </div>
+                            <div class="firma-block">
+                                <div class="linea-firma"></div>
+                                <div class="cert-firma cert-institucion" id="cert-institucion-firma">Nombre de la
+                                    Institución</div>
+                            </div>
+                        </div>
+
+                        <div class="cert-numero">
+                            Número de certificado: <span id="cert-numero">CERT-YYYYMMDD-XXXX</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+    </div>
+
+    <!-- Script principal -->
+    <script src="js/app.js"></script>
+</body>
+
+</html>

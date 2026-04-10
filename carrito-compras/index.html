@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda Tech - Carrito Profesional</title>
+    <meta name="description"
+        content="Tienda online con carrito de compras en localStorage y exportación de comprobante PDF.">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <!-- HEADER / NAVBAR -->
+    <header class="navbar no-print">
+        <div class="nav-container">
+            <div class="logo">TIENDA <span>TECH</span></div>
+            <div class="search-bar">
+                <input type="text" id="buscador" placeholder="Buscar productos por nombre...">
+            </div>
+            <div class="cart-icon">
+                🛒
+                <span class="badge" id="badge-contador">0</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="layout-container no-print">
+        <!-- PANEL TIENDA -->
+        <main class="panel-tienda" id="panel-tienda">
+            <!-- CONTROLES -->
+            <section class="controles">
+                <div class="filtros-g">
+                    <select id="filtro-categoria">
+                        <option value="todas">Todas las categorías</option>
+                        <!-- Inyectado via JS -->
+                    </select>
+
+                    <select id="filtro-orden">
+                        <option value="relevancia">Relevancia</option>
+                        <option value="precio-asc">Menor precio</option>
+                        <option value="precio-desc">Mayor precio</option>
+                        <option value="nombre">Nombre A-Z</option>
+                    </select>
+                </div>
+                <div class="contador-res" id="contador-resultados">12 productos</div>
+            </section>
+
+            <!-- GRID DE PRODUCTOS -->
+            <section class="grid-productos" id="grid-productos">
+                <!-- Tarjetas inyectadas via JS -->
+            </section>
+        </main>
+
+        <!-- PANEL CARRITO -->
+        <aside class="panel-carrito" id="panel-carrito">
+            <div class="carrito-header">
+                <h3>🛒 Tu carrito (<span id="cart-items-count">0</span>)</h3>
+            </div>
+
+            <div class="lista-carrito" id="lista-carrito">
+                <!-- Items del carrito via JS -->
+            </div>
+
+            <div class="totales-carrito">
+                <div class="totales-row">
+                    <span>Subtotal:</span>
+                    <span id="span-subtotal">Gs. 0</span>
+                </div>
+                <div class="totales-row">
+                    <span>IVA (10%):</span>
+                    <span id="span-iva">Gs. 0</span>
+                </div>
+                <div class="totales-row total-highlight">
+                    <span>TOTAL:</span>
+                    <span id="span-total">Gs. 0</span>
+                </div>
+
+                <div class="carrito-acciones">
+                    <button class="btn btn-vaciar" onclick="vaciarCarrito()" id="btn-vaciar">Vaciar carrito</button>
+                    <button class="btn btn-comprar" onclick="generarComprobante()" id="btn-comprar" disabled>🖨 Generar
+                        comprobante</button>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer no-print">
+        <p>Tienda Tech © 2026</p>
+    </footer>
+
+
+    <!-- CAPA INVISIBLE PARA IMPRESIÓN (SOLO PRINT) -->
+    <div id="comprobante" class="solo-print">
+        <div class="comp-header">
+            <h2>TIENDA TECH — COMPROBANTE</h2>
+            <div class="comp-meta">
+                <p>Nro: <span id="comp-numero">COMP-YYYYMMDD-0001</span></p>
+                <p>Fecha: <span id="comp-fecha">DD de Mes de YYYY</span></p>
+            </div>
+        </div>
+
+        <table class="comp-tabla">
+            <thead>
+                <tr>
+                    <th>N°</th>
+                    <th>Producto</th>
+                    <th>Cant</th>
+                    <th>Precio</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+            <tbody id="comp-body">
+                <!-- Rows renderizadas via JS -->
+            </tbody>
+        </table>
+
+        <div class="comp-totales">
+            <table>
+                <tr>
+                    <td class="td-label">Subtotal:</td>
+                    <td class="td-val" id="comp-subtotal">0</td>
+                </tr>
+                <tr>
+                    <td class="td-label">IVA 10%:</td>
+                    <td class="td-val" id="comp-iva">0</td>
+                </tr>
+                <tr class="comp-total">
+                    <td class="td-label">TOTAL:</td>
+                    <td class="td-val" id="comp-total">0</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="comp-footer">
+            <p>Gracias por su compra</p>
+            <p>Este documento es válido como recibo simulado.</p>
+        </div>
+    </div>
+
+    <!-- MAIN SCRIPT -->
+    <script src="js/app.js"></script>
+</body>
+
+</html>
